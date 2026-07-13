@@ -76,7 +76,7 @@ app.listen(PORT, () => {
 
 // Root route to show the server is up
 app.get('/', (req, res) => {
-    res.status(200).send('Fitness Quest API Server is running happily! 🚀');
+    res.status(200).send('Fitness Quest Backend Server is running happily! 🚀');
 });
 
 
