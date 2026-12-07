@@ -1,11 +1,22 @@
 import axios from 'axios';
 
-const BASE_URL = import.meta.env.VITE_BACKEND_API_URL || '';
+const BASE_URL = (import.meta.env.VITE_BACKEND_API_URL || '').trim().replace(/\/+$/, '');
 
 const api = axios.create({
   baseURL: BASE_URL,
   withCredentials: true,
-  timeout: 15000,
+  // Render free tier can take 50+ seconds on cold start
+  timeout: 65000,
+});
+
+api.interceptors.response.use((response) => {
+  const contentType = response?.headers?.['content-type'] || '';
+  if (typeof response.data === 'string' && contentType.includes('text/html')) {
+    return Promise.reject(
+      new Error('API endpoint returned HTML instead of JSON. Check VITE_BACKEND_API_URL configuration.')
+    );
+  }
+  return response;
 });
 
 // --- AUTH APIs ---

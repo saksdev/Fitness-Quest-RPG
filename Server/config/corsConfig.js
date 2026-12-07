@@ -2,7 +2,7 @@ const cors = require('cors');
 
 const envOrigins = (process.env.FRONTEND_URL || '')
   .split(',')
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
 const defaultDevOrigins =
