@@ -93,7 +93,33 @@
 }
 
 .share-options {
+  width: 100%;
   display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: var(--rpg-bg-elevated);
+  border: 1px solid var(--rpg-border);
+}
+
+.share-url-preview {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--rpg-text-secondary);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--rpg-border);
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-actions-row {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 

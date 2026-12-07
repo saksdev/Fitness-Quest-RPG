@@ -1,6 +1,13 @@
 const express = require('express');
 const User = require('../models/User');
 const { ErrorHandler } = require('../utils/errorhandler');
+const { leanIfSupported } = require('../utils/leanHelper');
+const {
+  BASE_ATTRIBUTE,
+  ACHIEVEMENTS_CATALOG,
+  calculateLevelProgress,
+  getAchievementsWithStatus,
+} = require('../services/progressionService');
 
 const router = express.Router();
 
@@ -16,23 +23,44 @@ router.get('/public-profile/:username', async (req, res, next) => {
     }
 
     const safeUsername = escapeRegExp(rawUsername.trim());
-    const user = await User.findOne({
-      username: { $regex: new RegExp(`^${safeUsername}$`, 'i') },
-    });
+    const user = await leanIfSupported(
+      User.findOne({
+        username: { $regex: new RegExp(`^${safeUsername}$`, 'i') },
+      }).select('-password -resetPasswordToken -resetPasswordExpire')
+    );
 
     if (!user) {
       return next(new ErrorHandler('Profile not found', 404));
     }
+
+    const progression = calculateLevelProgress(user.XP || 0);
+    const unlockedAchievements = getAchievementsWithStatus(user.achievements || []).filter(
+      (a) => a.unlocked
+    );
 
     const publicProfileData = {
       name: user.name,
       username: user.username,
       bio: user.bio || '',
       profilePicture: user.profilePicture,
-      XP: user.XP,
-      level: user.level,
-      twitter: user.twitterUrl,
-      description: user.description,
+      XP: progression.totalXP,
+      level: progression.level,
+      title: progression.title,
+      xpIntoLevel: progression.xpIntoLevel,
+      xpRequiredForNext: progression.xpRequiredForNext,
+      progressPercent: progression.progressPercent,
+      coins: user.Points || 0,
+      attributes: user.attributes || {
+        strength: BASE_ATTRIBUTE,
+        agility: BASE_ATTRIBUTE,
+        endurance: BASE_ATTRIBUTE,
+        vitality: BASE_ATTRIBUTE,
+      },
+      achievements: unlockedAchievements,
+      totalAchievementsCount: ACHIEVEMENTS_CATALOG.length,
+      twitter: user.twitterUrl || '',
+      description: user.description || progression.title,
+      joinedAt: user.createdAt || null,
     };
 
     res.json({

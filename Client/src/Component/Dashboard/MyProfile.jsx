@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Navbar from './Navbar';
 import { BsTwitterX } from 'react-icons/bs';
 import { CiShare1 } from 'react-icons/ci';
-import { FiCopy } from 'react-icons/fi';
+import { FiCopy, FiExternalLink, FiShare2 } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import { LoadingState, ErrorState } from './StateFeedback';
 import '../Css/Dashboard/MyProfile.css';
@@ -46,6 +46,23 @@ function Profile({ handleLogout }) {
         .then(() => toast.success('Profile link copied!'))
         .catch(() => toast.error('Failed to copy link.'));
     }
+  };
+
+  const handleNativeShare = async () => {
+    const profileUrl = `${window.location.origin}/profile/${profile.username}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `${profile.name} (@${profile.username}) — Fitness Quest RPG`,
+          text: `Level ${profile.level} Hero on Fitness Quest RPG!`,
+          url: profileUrl,
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    handleCopyLink();
   };
 
   const handleFileChange = (e) => {
@@ -119,9 +136,23 @@ function Profile({ handleLogout }) {
               </button>
               {showShareOptions && (
                 <div className="share-options">
-                  <button className="rpg-btn rpg-btn-secondary rpg-btn-sm" onClick={handleCopyLink}>
-                    <FiCopy /> Copy Public Link
-                  </button>
+                  <div className="share-url-preview" title={`${window.location.origin}/profile/${profile.username}`}>
+                    {`${window.location.origin}/profile/${profile.username}`}
+                  </div>
+                  <div className="share-actions-row">
+                    <button className="rpg-btn rpg-btn-secondary rpg-btn-sm" onClick={handleCopyLink}>
+                      <FiCopy /> Copy Public Link
+                    </button>
+                    <Link
+                      to={`/profile/${profile.username}`}
+                      className="rpg-btn rpg-btn-primary rpg-btn-sm"
+                    >
+                      <FiExternalLink /> View Public Card
+                    </Link>
+                    <button className="rpg-btn rpg-btn-ghost rpg-btn-sm" onClick={handleNativeShare}>
+                      <FiShare2 /> Share
+                    </button>
+                  </div>
                 </div>
               )}
             </div>

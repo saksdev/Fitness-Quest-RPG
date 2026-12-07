@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import { Radar } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -17,6 +18,7 @@ import {
   FaTrophy,
   FaLock,
   FaShareAlt,
+  FaCopy,
   FaCog,
   FaDumbbell,
   FaWind,
@@ -114,7 +116,22 @@ export default function Hero() {
           <p className="rpg-page-subtitle">RPG character progression earned from your real-world consistency.</p>
         </div>
         <div className="rpg-item-actions">
-          <Link to="/dashboard/profile" className="rpg-btn rpg-btn-ghost rpg-btn-sm">
+          <button
+            type="button"
+            className="rpg-btn rpg-btn-ghost rpg-btn-sm"
+            onClick={() => {
+              const url = `${window.location.origin}/profile/${hero.username}`;
+              if (navigator.clipboard) {
+                navigator.clipboard
+                  .writeText(url)
+                  .then(() => toast.success('Public hero link copied!'))
+                  .catch(() => toast.error('Unable to copy link.'));
+              }
+            }}
+          >
+            <FaCopy /> Copy Share Link
+          </button>
+          <Link to={`/profile/${hero.username}`} className="rpg-btn rpg-btn-ghost rpg-btn-sm">
             <FaShareAlt /> Public Card
           </Link>
           <Link to="/dashboard/setting" className="rpg-btn rpg-btn-secondary rpg-btn-sm">

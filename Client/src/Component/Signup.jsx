@@ -19,6 +19,7 @@ const Signup = ({ isAuthenticated }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [serverError, setServerError] = useState('');
   const navigate = useNavigate();
 
   const [isWideScreen, setIsWideScreen] = useState(window.innerWidth > 900);
@@ -37,10 +38,21 @@ const Signup = ({ isAuthenticated }) => {
   };
 
   const SignupSchema = Yup.object({
-    username: Yup.string().min(2).max(25).required('Username is required'),
-    name: Yup.string().min(2).max(30).required('Name is required'),
-    email: Yup.string().email().required('Email is required'),
-    password: Yup.string().min(8, 'Password must be at least 8 characters').required('Password is required'),
+    username: Yup.string()
+      .trim()
+      .min(2, 'Username must be at least 2 characters')
+      .max(25, 'Username must be at most 25 characters')
+      .matches(/^[a-zA-Z0-9_.-]+$/, 'Only letters, numbers, _, ., and - are allowed')
+      .required('Username is required'),
+    name: Yup.string()
+      .trim()
+      .min(2, 'Name must be at least 2 characters')
+      .max(30, 'Name must be at most 30 characters')
+      .required('Name is required'),
+    email: Yup.string().trim().email('Invalid email format').required('Email is required'),
+    password: Yup.string()
+      .min(8, 'Password must be at least 8 characters')
+      .required('Password is required'),
     confirmPassword: Yup.string()
       .required('Please confirm your password')
       .oneOf([Yup.ref('password'), null], 'Your passwords do not match'),
@@ -51,19 +63,35 @@ const Signup = ({ isAuthenticated }) => {
     validationSchema: SignupSchema,
     onSubmit: async (formValues, action) => {
       setIsSubmitting(true);
+      setServerError('');
+      let isRedirecting = false;
       try {
-        const response = await signupUser(formValues);
+        const payload = {
+          ...formValues,
+          username: formValues.username.trim(),
+          name: formValues.name.trim(),
+          email: formValues.email.trim().toLowerCase(),
+        };
+        const response = await signupUser(payload);
         if (response.status === 201) {
+          isRedirecting = true;
           toast.success(response.data.message);
           action.resetForm();
           setTimeout(() => navigate('/login'), 1200);
         } else {
-          toast.error(response.data.message);
+          const msg = response.data?.message || 'Unable to create account';
+          setServerError(msg);
+          toast.error(msg);
         }
       } catch (error) {
-        toast.error(error.response?.data?.message || 'An error occurred. Please try again later.');
+        const msg =
+          error.response?.data?.message || 'An error occurred. Please try again later.';
+        setServerError(msg);
+        toast.error(msg);
       } finally {
-        setIsSubmitting(false);
+        if (!isRedirecting) {
+          setIsSubmitting(false);
+        }
       }
     },
   });
@@ -191,6 +219,11 @@ const Signup = ({ isAuthenticated }) => {
                     )}
                   </div>
                 </div>
+                {serverError && (
+                  <p className="Form-error" role="alert">
+                    {serverError}
+                  </p>
+                )}
                 <button className="btn btn-primary access-btn" type="submit" disabled={isSubmitting}>
                   {isSubmitting ? <BeatLoader size={7} color="#fff" /> : 'Sign Up'}
                 </button>
