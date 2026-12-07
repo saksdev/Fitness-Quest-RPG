@@ -24,6 +24,7 @@ const Hero = lazy(() => import('./Dashboard/Hero'));
 const SupportChat = lazy(() => import('./Dashboard/SupportChat'));
 const MyProfile = lazy(() => import('./Dashboard/MyProfile'));
 const Setting = lazy(() => import('./Dashboard/Setting'));
+const AdminIntegrations = lazy(() => import('./Dashboard/AdminIntegrations'));
 
 const Dashboard = ({ setIsAuthenticated }) => {
   const [userData, setUserData] = useState(null);
@@ -133,7 +134,11 @@ const Dashboard = ({ setIsAuthenticated }) => {
   return (
     <div className={`dashboard ${!showSidebarAndNavbar ? 'no-sidebar' : ''}`}>
       {showSidebarAndNavbar && (
-        <Sidebar handleLogout={handleLogout} unreadSupportCount={unreadSupportCount} />
+        <Sidebar
+          handleLogout={handleLogout}
+          unreadSupportCount={unreadSupportCount}
+          userData={userData}
+        />
       )}
       <div className={`main-content ${!showSidebarAndNavbar ? 'full-width' : ''}`}>
         {showSidebarAndNavbar && (
@@ -170,6 +175,7 @@ const Dashboard = ({ setIsAuthenticated }) => {
               <Route path="profile" element={<MyProfile handleLogout={handleLogout} />} />
               <Route path="reward" element={<Quests onProgressionChange={refreshUserData} />} />
               <Route path="setting" element={<Setting onUserUpdated={refreshUserData} />} />
+              <Route path="admin-config" element={<AdminIntegrations userData={userData} />} />
             </Routes>
           </Suspense>
         </RouteErrorBoundary>

@@ -9,6 +9,7 @@ import Navbar from '../Component/Dashboard/Navbar';
 import DashboardHome from '../Component/Dashboard/DashboardHome';
 import Activities from '../Component/Dashboard/Activities';
 import Setting from '../Component/Dashboard/Setting';
+import AdminIntegrations from '../Component/Dashboard/AdminIntegrations';
 import Quests from '../Component/Dashboard/Quests';
 import Hero from '../Component/Dashboard/Hero';
 import AiCompanion from '../Component/Dashboard/AiCompanion';
@@ -75,6 +76,9 @@ vi.mock('../api', () => ({
   adminGetSupportTicket: vi.fn(),
   adminReplySupportTicket: vi.fn(),
   adminUpdateSupportStatus: vi.fn(),
+  getAdminConfig: vi.fn(),
+  updateAdminConfigSection: vi.fn(),
+  clearAdminConfigSection: vi.fn(),
 }));
 
 const mockSummary = {
@@ -875,6 +879,120 @@ describe('Fitness Quest RPG Dashboard Components', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Disconnect$/i }));
     await waitFor(() => {
       expect(api.disconnectIntegration).toHaveBeenCalledWith('google_health');
+    });
+  });
+
+  it('shows Admin Keys only to admin users and saves encrypted config sections', async () => {
+    const { rerender } = render(
+      <MemoryRouter>
+        <Sidebar handleLogout={vi.fn()} userData={{ role: 'user', name: 'Aria' }} />
+      </MemoryRouter>
+    );
+    expect(screen.queryByText('Admin Keys')).not.toBeInTheDocument();
+
+    rerender(
+      <MemoryRouter>
+        <Sidebar handleLogout={vi.fn()} userData={{ role: 'admin', name: 'Admin' }} />
+      </MemoryRouter>
+    );
+    expect(screen.getByText('Admin Keys')).toBeInTheDocument();
+
+    render(
+      <MemoryRouter>
+        <AdminIntegrations userData={{ role: 'user', name: 'Aria' }} />
+      </MemoryRouter>
+    );
+    expect(screen.getByText('Admin Access Required')).toBeInTheDocument();
+
+    const mockConfig = {
+      encryptionConfigured: true,
+      sections: {
+        googleHealth: {
+          label: 'Google Health API',
+          configured: false,
+          source: 'unset',
+          fields: {
+            clientId: { value: '', source: 'unset' },
+            clientSecret: { isSet: false, masked: '', source: 'unset' },
+            redirectUri: { value: 'http://localhost:5000/api/integrations/google_health/callback', source: 'unset' },
+            webhookToken: { isSet: false, masked: '', source: 'unset' },
+          },
+        },
+        gemini: {
+          label: 'Gemini AI Companion',
+          configured: false,
+          source: 'unset',
+          fields: {
+            apiKey: { isSet: false, masked: '', source: 'unset' },
+            model: { value: 'gemini-2.0-flash', source: 'unset' },
+          },
+        },
+        cloudinary: {
+          label: 'Cloudinary Media Upload',
+          configured: false,
+          source: 'unset',
+          fields: {
+            cloudName: { value: '', source: 'unset' },
+            apiKey: { value: '', source: 'unset' },
+            apiSecret: { isSet: false, masked: '', source: 'unset' },
+          },
+        },
+        gmail: {
+          label: 'Gmail OAuth2 (Password Reset Emails)',
+          configured: false,
+          source: 'unset',
+          fields: {
+            user: { value: '', source: 'unset' },
+            clientId: { value: '', source: 'unset' },
+            clientSecret: { isSet: false, masked: '', source: 'unset' },
+            refreshToken: { isSet: false, masked: '', source: 'unset' },
+          },
+        },
+      },
+    };
+
+    api.getAdminConfig.mockResolvedValueOnce({ data: { config: mockConfig } });
+    api.updateAdminConfigSection.mockResolvedValueOnce({
+      data: {
+        config: {
+          ...mockConfig,
+          sections: {
+            ...mockConfig.sections,
+            gemini: {
+              ...mockConfig.sections.gemini,
+              configured: true,
+              source: 'dashboard',
+              fields: {
+                apiKey: { isSet: true, masked: '••••7890', source: 'dashboard' },
+                model: { value: 'gemini-2.0-flash', source: 'dashboard' },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    render(
+      <MemoryRouter>
+        <AdminIntegrations userData={{ role: 'admin', name: 'Admin' }} />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('Admin Integration Keys')).toBeInTheDocument();
+      expect(screen.getByText('AES-256-GCM Encryption Ready')).toBeInTheDocument();
+    });
+
+    fireEvent.change(screen.getByLabelText('Gemini API Key'), {
+      target: { value: 'AIzaTestKey1234567890' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Save Gemini/i }));
+
+    await waitFor(() => {
+      expect(api.updateAdminConfigSection).toHaveBeenCalledWith('gemini', {
+        apiKey: 'AIzaTestKey1234567890',
+        model: 'gemini-2.0-flash',
+      });
     });
   });
 });

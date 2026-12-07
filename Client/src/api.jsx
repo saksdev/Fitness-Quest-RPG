@@ -81,6 +81,13 @@ export const getIntegrationSyncHistory = (provider = 'google_health', limit = 10
 export const disconnectIntegration = (provider = 'google_health') =>
   api.post(`/api/integrations/${provider}/disconnect`);
 
+// --- ADMIN SYSTEM CONFIG APIs ---
+export const getAdminConfig = (config = {}) => api.get('/api/admin/config', config);
+export const updateAdminConfigSection = (section, payload) =>
+  api.put(`/api/admin/config/${section}`, payload);
+export const clearAdminConfigSection = (section) =>
+  api.delete(`/api/admin/config/${section}`);
+
 // --- LEGACY FITBIT MIGRATION APIs ---
 export const getFitbitStatus = (config = {}) => api.get('/api/dashboard/fitbit-status', config);
 export const getFitbitData = (config = {}) => api.get('/api/dashboard/fitbit-data', config);

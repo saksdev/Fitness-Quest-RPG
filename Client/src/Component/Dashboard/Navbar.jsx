@@ -16,6 +16,7 @@ const ROUTE_TITLES = [
   { match: '/dashboard/hero', label: 'Hero Sheet' },
   { match: '/dashboard/support', label: 'Support Chat' },
   { match: '/dashboard/setting', label: 'Settings' },
+  { match: '/dashboard/admin-config', label: 'Admin Keys' },
   { match: '/dashboard/profile', label: 'Hero Card' },
 ];
 

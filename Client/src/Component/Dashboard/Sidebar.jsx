@@ -4,10 +4,11 @@ import '../Css/Dashboard/Sidebar.css';
 import Logo from '../../img/nav-logo.svg';
 import { IoLogOutOutline, IoSettingsOutline } from 'react-icons/io5';
 import { BiSolidDashboard } from 'react-icons/bi';
-import { FaRunning, FaScroll, FaRobot, FaShieldAlt, FaHeadset } from 'react-icons/fa';
+import { FaRunning, FaScroll, FaRobot, FaShieldAlt, FaHeadset, FaKey } from 'react-icons/fa';
 
-const Sidebar = ({ handleLogout, unreadSupportCount = 0 }) => {
+const Sidebar = ({ handleLogout, unreadSupportCount = 0, userData = null }) => {
   const location = useLocation();
+  const isAdminUser = userData?.role === 'admin';
 
   const primaryItems = [
     { icon: <BiSolidDashboard />, text: 'Home', link: '/dashboard' },
@@ -62,6 +63,14 @@ const Sidebar = ({ handleLogout, unreadSupportCount = 0 }) => {
               )}
             </Link>
           </li>
+          {isAdminUser && (
+            <li className={isActive('/dashboard/admin-config') ? 'active' : ''}>
+              <Link to="/dashboard/admin-config">
+                <span className="sidebar-icon"><FaKey /></span>
+                <span className="text">Admin Keys</span>
+              </Link>
+            </li>
+          )}
           <li className={isActive('/dashboard/setting') ? 'active' : ''}>
             <Link to="/dashboard/setting">
               <span className="sidebar-icon"><IoSettingsOutline /></span>

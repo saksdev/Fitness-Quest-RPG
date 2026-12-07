@@ -4,7 +4,7 @@ const helmet = require('helmet');
 const mongoose = require('mongoose');
 
 const corsMiddleware = require('./config/corsConfig');
-const { isAuthenticated } = require('./middlewares/auth');
+const { isAuthenticated, isAdmin } = require('./middlewares/auth');
 const { authLimiter, apiLimiter } = require('./middlewares/rateLimiters');
 const { handleError } = require('./utils/errorhandler');
 
@@ -29,6 +29,7 @@ const heroRoutes = require('./Route/heroRoutes');
 const aiRoutes = require('./Route/aiRoutes');
 const supportRoutes = require('./Route/supportRoutes');
 const integrationRoutes = require('./Route/integrationRoutes');
+const adminConfigRoutes = require('./Route/adminConfigRoutes');
 
 const app = express();
 
@@ -90,6 +91,7 @@ app.use('/api/boss', apiLimiter, isAuthenticated, bossRoutes);
 app.use('/api/hero', apiLimiter, isAuthenticated, heroRoutes);
 app.use('/api/ai', apiLimiter, isAuthenticated, aiRoutes);
 app.use('/api/support', apiLimiter, isAuthenticated, supportRoutes);
+app.use('/api/admin/config', apiLimiter, isAuthenticated, isAdmin, adminConfigRoutes);
 
 app.get('/dashboard', apiLimiter, isAuthenticated, getUserDashboardData);
 app.get('/api/dashboard/summary', apiLimiter, isAuthenticated, getDashboardSummaryHandler);
