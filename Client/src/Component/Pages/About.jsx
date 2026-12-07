@@ -1,29 +1,38 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import '../Css/Pages.css';
 import Navigation from '../MainNavbar';
-// import healthTrackingImage from '../../img/Health-Tracking.webp';
 
-const AboutPage = () => {
+const AboutPage = ({ isAuthenticated = false }) => {
   return (
     <>
-      <Navigation />
-      <div className="about-container">
-        <h1>About Fitness Quest RPG</h1>
-        <div className="about-content">
-          <div className="about-text">
-            <p>
-              Welcome to Fitness Quest RPG, an innovative role-playing game that seamlessly blends the excitement of virtual adventures with the pursuit of a healthier lifestyle. Our mission is to make fitness fun, engaging, and accessible to everyone, regardless of their age or fitness level.
-            </p>
-            <p>
-              At Fitness Quest RPG, we believe that staying active should be an enjoyable experience. That's why we've created a captivating fantasy world where you can embark on thrilling quests, battle formidable foes, and earn rewards while simultaneously tracking your real-world fitness progress.
-            </p>
-            <p>
-              Our cutting-edge technology, including augmented reality, advanced fitness tracking, and virtual coaching, immerses you in a truly immersive gaming experience. With customizable avatars, social interactions, leaderboards, and challenges, Fitness Quest RPG fosters a vibrant community of like-minded adventurers who support and motivate each other on their fitness journeys.
-            </p>
+      <Navigation isAuthenticated={isAuthenticated} />
+      <div className="pages-shell">
+        <div className="about-container">
+          <h1 className="pages-heading">About Fitness Quest RPG</h1>
+          <div className="about-content">
+            <div className="about-text">
+              <p>
+                Fitness Quest RPG combines straightforward real-world workout tracking with RPG
+                progression so staying active feels rewarding and consistent.
+              </p>
+              <p>
+                Log walks, runs, cycling, strength sessions, yoga, or HIIT workouts in seconds.
+                The server validates each activity, calculates XP, coins, and attribute growth,
+                and updates your daily quests, weekly quests, and weekly raid boss automatically.
+              </p>
+              <p>
+                With interactive consistency charts, a grounded AI Companion for weekly summaries,
+                optional Fitbit step syncing, and direct in-app Support Chat, Fitness Quest RPG
+                keeps your fitness journey simple, transparent, and motivating.
+              </p>
+            </div>
           </div>
-        </div>
-        <div className="about-cta">
-          <button className="btn btn-primary">Singup Now</button>
+          <div className="about-cta">
+            <Link to={isAuthenticated ? '/dashboard' : '/signup'} className="btn btn-primary">
+              {isAuthenticated ? 'Go to Dashboard' : 'Sign Up Now'}
+            </Link>
+          </div>
         </div>
       </div>
     </>
@@ -31,4 +40,3 @@ const AboutPage = () => {
 };
 
 export default AboutPage;
-

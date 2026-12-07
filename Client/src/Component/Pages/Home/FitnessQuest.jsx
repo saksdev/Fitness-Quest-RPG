@@ -1,24 +1,23 @@
 import React from 'react';
-import FitnessQuestImg from '../../../img/FitnessQuest.png';
+import { Link } from 'react-router-dom';
+import FitnessQuestImg from '../../../img/FitnessQuest.webp';
 
-const FitnessQuest = () => {
+const FitnessQuest = ({ isAuthenticated = false }) => {
   return (
     <section className="fitness-quest">
       <div className="container">
         <div className="image">
-          <img src={FitnessQuestImg} alt="Fitness Quest" />
+          <img src={FitnessQuestImg} alt="Fitness Quest Adventure" width={500} height={500} loading="lazy" decoding="async" />
         </div>
         <div className="content">
-          <h2>Embark on a Fitness Adventure</h2>
+          <h2>Embark on Your Fitness Quest</h2>
           <p>
-            Join our vibrant community of fitness enthusiasts and embark on an
-            extraordinary quest to conquer your fitness goals. Connect with
-            like-minded adventurers, share your progress, and inspire each other
-            on this epic journey towards a healthier lifestyle.
+            Track real-world activities, celebrate every workout with XP and coin rewards, and
+            turn daily consistency into long-term hero progression.
           </p>
-          <a href="/" className="btn">
-            Join the Quest
-          </a>
+          <Link to={isAuthenticated ? '/dashboard' : '/signup'} className="btn btn-primary">
+            {isAuthenticated ? 'Open Dashboard' : 'Join the Quest'}
+          </Link>
         </div>
       </div>
     </section>
@@ -26,4 +25,3 @@ const FitnessQuest = () => {
 };
 
 export default FitnessQuest;
-

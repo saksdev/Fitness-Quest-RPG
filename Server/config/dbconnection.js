@@ -1,11 +1,15 @@
 const mongoose = require('mongoose');
-const mongoURI = process.env.MONGO_URI;
 
-mongoose.connect(mongoURI)
-  .then(() => console.log('MongoDB connected'))
-  .catch((err) => {
-    console.error('MongoDB Connection Error:', err);
-    process.exit(1); // Exit if DB connection fails in dev
-  });
+async function connectDB(uri = process.env.MONGO_URI) {
+  if (!uri) {
+    throw new Error('MONGO_URI environment variable is not set');
+  }
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+  await mongoose.connect(uri);
+  console.log('MongoDB connected');
+  return mongoose.connection;
+}
 
-module.exports = mongoose;
+module.exports = { connectDB, mongoose };

@@ -1,67 +1,67 @@
 import React from 'react';
-import FitnessTracking from '../../../img/FitnessTracking.png'
-import ImmersiveQuests from '../../../img/ImmersiveQuests.png'
-import CustomizableAvatar from '../../../img/CustomizableAvatar.jpg'
+import { FaSkull, FaRobot, FaChartBar } from 'react-icons/fa';
+import FitnessTracking from '../../../img/FitnessTracking.webp';
+import ImmersiveQuests from '../../../img/ImmersiveQuests.webp';
+import CustomizableAvatar from '../../../img/CustomizableAvatar.webp';
 
 const FeaturesSection = () => {
   return (
     <section className="features">
       <div className="features-container">
-        <h1>Key Features</h1>
+        <h2>Key Features</h2>
         <div className="feature-list">
           <div className="feature">
-            <img src={ImmersiveQuests} alt="Immersive Quests" />
-            <h3>Immersive Quests</h3>
+            <img src={ImmersiveQuests} alt="Daily and Weekly Quests" width={96} height={96} loading="lazy" decoding="async" />
+            <h3>Daily &amp; Weekly Quests</h3>
             <p>
-              Embark on epic adventures and engage in thrilling quests that
-              transport you to fantastical realms. Battle formidable foes,
-              unravel mysteries, and forge your own destiny.
+              Complete targeted walking, distance, and strength milestones to earn bonus XP and
+              coins with single-claim server progression.
             </p>
           </div>
           <div className="feature">
-            <img src={FitnessTracking} alt="Fitness Tracking" />
-            <h3>Fitness Tracking</h3>
+            <img src={FitnessTracking} alt="Manual Fitness Tracking" width={96} height={96} loading="lazy" decoding="async" />
+            <h3>Activity Tracking &amp; Timer</h3>
             <p>
-              Stay motivated and monitor your progress with our advanced
-              fitness tracking system. Analyze your activity levels, set
-              personalized goals, and unlock achievements as you level up.
+              Log walking, running, cycling, strength, yoga, HIIT, or custom sessions with an
+              optional built-in workout timer and history filters.
             </p>
           </div>
           <div className="feature">
-            <img src={CustomizableAvatar} alt="Customizable Avatar" />
-            <h3>Customizable Avatar</h3>
+            <img src={CustomizableAvatar} alt="Hero Profile and Attributes" width={96} height={96} loading="lazy" decoding="async" />
+            <h3>Hero Sheet &amp; Attributes</h3>
             <p>
-              Express your unique style by creating your own personalized
-              avatar. Choose from a vast array of options, from hairstyles to
-              clothing, and craft an identity that truly represents you.
+              Grow your Strength, Agility, Endurance, and Vitality as you level up, unlock
+              achievements, and customize your shareable hero profile.
             </p>
           </div>
           <div className="feature">
-            <img src="icon4.png" alt="Social Interactions" />
-            <h3>Social Interactions</h3>
+            <div className="feature-icon-badge" aria-hidden="true">
+              <FaSkull />
+            </div>
+            <h3>Weekly Boss Raids</h3>
             <p>
-              Connect with a vibrant community of players from around the world.
-              Form alliances, participate in group quests, and forge lasting
-              friendships within our immersive virtual realm.
+              Every eligible workout deals XP damage to a rotating weekly raid boss. Defeat the
+              boss before the week ends to claim its bounty.
             </p>
           </div>
           <div className="feature">
-            <img src="icon5.png" alt="Augmented Reality" />
-            <h3>Augmented Reality</h3>
+            <div className="feature-icon-badge" aria-hidden="true">
+              <FaRobot />
+            </div>
+            <h3>AI Companion Insights</h3>
             <p>
-              Experience the game like never before with our cutting-edge
-              augmented reality technology. Bring the fantasy world to life
-              around you and interact with virtual objects in your real-world
-              environment.
+              Review grounded weekly summaries, week-over-week comparisons, and gentle suggestions
+              computed directly from your real workout logs.
             </p>
           </div>
           <div className="feature">
-            <img src="icon6.png" alt="Competitive Leaderboards" />
-            <h3>Competitive Leaderboards</h3>
+            <div className="feature-icon-badge" aria-hidden="true">
+              <FaChartBar />
+            </div>
+            <h3>Visual Progress &amp; Support</h3>
             <p>
-              Challenge yourself and climb the ranks on our global leaderboards. Compete
-              against players from around the world and showcase your skills in various
-              game modes. Earn rewards and glory as you strive for the top spots.
+              Visualize weekly duration bars, activity distribution, 84-day consistency heatmaps,
+              and reach the team anytime via in-app Support Chat.
             </p>
           </div>
         </div>
@@ -71,4 +71,3 @@ const FeaturesSection = () => {
 };
 
 export default FeaturesSection;
-

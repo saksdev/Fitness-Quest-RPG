@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from './Navbar';
-import LoadingImg from '../../img/Loading.svg';
-import { BsTwitterX } from "react-icons/bs";
-import { CiShare1 } from "react-icons/ci";
-import { FiCopy } from "react-icons/fi";
-import toast, { Toaster } from 'react-hot-toast';
+import { BsTwitterX } from 'react-icons/bs';
+import { CiShare1 } from 'react-icons/ci';
+import { FiCopy } from 'react-icons/fi';
+import toast from 'react-hot-toast';
+import { LoadingState, ErrorState } from './StateFeedback';
+import '../Css/Dashboard/MyProfile.css';
 
-import { getProfile, uploadProfilePicture } from '../../api';  // ✅ centralized api
+import { getProfile, uploadProfilePicture } from '../../api';
 
 function Profile({ handleLogout }) {
   const [profile, setProfile] = useState(null);
@@ -19,74 +20,31 @@ function Profile({ handleLogout }) {
   const [isUploading, setIsUploading] = useState(false);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    fetchProfile();
-  }, []);
-
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (showShareOptions && !event.target.closest('.share-options')) {
-        setShowShareOptions(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [showShareOptions]);
-
   const fetchProfile = async () => {
     try {
       setIsLoading(true);
       const response = await getProfile();
       setProfile(response.data);
       setError(null);
-    } catch (error) {
-      console.error('Failed to fetch profile:', error);
+    } catch (err) {
+      console.error('Failed to fetch profile:', err);
       setError('Failed to load profile. Please try again.');
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleEditProfile = () => {
-    navigate('/dashboard/setting');
-  };
-
-  const handleTwitterClick = () => {
-    if (profile.twitterUrl) {
-      window.open(profile.twitterUrl, '_blank');
-    }
-  };
-
-  const handleShareClick = () => {
-    setShowShareOptions(!showShareOptions);
-  };
-
-  const handleShareOnTwitter = () => {
-    const profileUrl = `${window.location.origin}/profile/${profile.username}`;
-    const tweetText = `Check out my profile on YourWebsite: ${profileUrl}`;
-    const twitterShareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
-    window.open(twitterShareUrl, '_blank');
-  };
+  useEffect(() => {
+    fetchProfile();
+  }, []);
 
   const handleCopyLink = () => {
     const profileUrl = `${window.location.origin}/profile/${profile.username}`;
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(profileUrl)
-        .then(() => toast.success('Profile link copied to clipboard!'))
-        .catch(() => toast.error('Failed to copy link. Please try again.'));
-    } else {
-      // fallback for older browsers
-      const textArea = document.createElement('textarea');
-      textArea.value = profileUrl;
-      document.body.appendChild(textArea);
-      textArea.select();
-      try {
-        document.execCommand('copy');
-        toast.success('Profile link copied to clipboard!');
-      } catch {
-        toast.error('Failed to copy link. Please try again.');
-      }
-      document.body.removeChild(textArea);
+      navigator.clipboard
+        .writeText(profileUrl)
+        .then(() => toast.success('Profile link copied!'))
+        .catch(() => toast.error('Failed to copy link.'));
     }
   };
 
@@ -109,137 +67,89 @@ function Profile({ handleLogout }) {
     formData.append('profilePicture', selectedFile);
     try {
       const response = await uploadProfilePicture(formData);
-      setProfile(prev => ({ ...prev, profilePicture: response.data.profilePicture }));
+      setProfile((prev) => ({ ...prev, profilePicture: response.data.profilePicture }));
       setSelectedFile(null);
       setPreviewUrl(null);
-      toast.success('Profile picture uploaded successfully!');
-    } catch (error) {
-      console.error('Failed to upload profile picture:', error);
-      toast.error('Failed to upload profile picture. Please try again.');
+      toast.success('Profile picture uploaded!');
+    } catch {
+      toast.error('Failed to upload profile picture.');
     } finally {
       setIsUploading(false);
     }
   };
 
-  const handleDragOver = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    e.target.classList.add('drop-zone--over');
-  };
-
-  const handleDragLeave = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    e.target.classList.remove('drop-zone--over');
-  };
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    e.target.classList.remove('drop-zone--over');
-    if (e.dataTransfer.files.length > 0) {
-      const file = e.dataTransfer.files[0];
-      setSelectedFile(file);
-      const reader = new FileReader();
-      reader.onloadend = () => setPreviewUrl(reader.result);
-      reader.readAsDataURL(file);
-    }
-  };
-
-  if (isLoading) {
-    return (
-      <div className='loading'>
-        <img src={LoadingImg} alt='Loading...' />
-      </div>
-    );
-  }
-
-  if (error) {
-    return <div className="error">{error}</div>;
-  }
+  if (isLoading) return <div className="profile"><LoadingState message="Loading profile..." /></div>;
+  if (error) return <div className="profile"><ErrorState message={error} onRetry={fetchProfile} /></div>;
 
   return (
     <div className="profile">
-      <Toaster position="bottom-center" />
-      <Navbar userName={profile.name} handleLogout={handleLogout} />
+      <Navbar userData={profile} userName={profile.name} handleLogout={handleLogout} />
       <div className="profile-container">
-        <div className='profile-details'>
+        <div className="profile-details">
           <div>
-            <div className='profile-name'>
-              <span>{profile.name}</span>
-            </div>
-            <div className='profile-username'>
-              <span>@{profile.username}</span>
-            </div>
+            <div className="profile-name"><span>{profile.name}</span></div>
+            <div className="profile-username"><span>@{profile.username}</span></div>
           </div>
-          <div className='profile-stats'>
-            <div className='profile-bio'>
-              <span>{profile.bio}</span>
+          <div className="profile-stats">
+            {profile.bio && <div className="profile-bio"><span>{profile.bio}</span></div>}
+            <div className="profile-info">
+              <div className="profile-info-item"><p>XP</p><span>{profile.XP}</span></div>
+              <div className="profile-info-item"><p>Coins</p><span>{profile.coins ?? profile.Points}</span></div>
+              <div className="profile-info-item"><p>Level</p><span>{profile.level}</span></div>
             </div>
-            <div className='profile-info'>
-              <div className='profile-info-item'>
-                <p>XP</p>
-                <span>{profile.XP}</span>
-              </div>
-              <div className='profile-info-item'>
-                <p>Points</p>
-                <span>{profile.Points}</span>
-              </div>
-              <div className='profile-info-item'>
-                <p>Level</p>
-                <span>{profile.level}</span>
-              </div>
-            </div>
-            <div className='profile-buttons'>
-              <button className="dashboard-btn" onClick={handleEditProfile}>
+            <div className="profile-buttons">
+              <button className="rpg-btn rpg-btn-primary" onClick={() => navigate('/dashboard/setting')}>
                 Edit Profile
               </button>
               {profile.twitterUrl && (
-                <button className="dashboard-btn" onClick={handleTwitterClick} aria-label="Visit Twitter profile">
+                <button
+                  className="rpg-btn rpg-btn-secondary"
+                  onClick={() => window.open(profile.twitterUrl, '_blank', 'noopener,noreferrer')}
+                  aria-label="Visit Twitter profile"
+                >
                   <BsTwitterX />
                 </button>
               )}
-              <button className="dashboard-btn" onClick={handleShareClick} aria-label="Share profile">
-                <CiShare1 />
+              <button
+                className="rpg-btn rpg-btn-ghost"
+                onClick={() => setShowShareOptions((s) => !s)}
+                aria-label="Share profile"
+              >
+                <CiShare1 /> Share
               </button>
               {showShareOptions && (
                 <div className="share-options">
-                  <button className="dashboard-btn" onClick={handleShareOnTwitter}>
-                    <BsTwitterX /> Share on X
-                  </button>
-                  <button className="dashboard-btn" onClick={handleCopyLink}>
-                    <FiCopy /> Copy Link
+                  <button className="rpg-btn rpg-btn-secondary rpg-btn-sm" onClick={handleCopyLink}>
+                    <FiCopy /> Copy Public Link
                   </button>
                 </div>
               )}
             </div>
           </div>
         </div>
-        <div className='profile-picture'>
+
+        <div className="profile-picture">
           {profile.profilePicture ? (
             <img src={profile.profilePicture} alt="Profile" />
           ) : (
             <>
               <div
                 className="drop-zone"
-                onDragOver={handleDragOver}
-                onDragLeave={handleDragLeave}
-                onDrop={handleDrop}
                 onClick={() => document.querySelector('.drop-zone__input').click()}
               >
                 {previewUrl ? (
                   <div className="drop-zone__thumb" style={{ backgroundImage: `url(${previewUrl})` }} />
                 ) : (
-                  <span className="drop-zone__prompt">Drop file here or click to upload</span>
+                  <span className="drop-zone__prompt">Click to upload avatar</span>
                 )}
-                <input
-                  className="drop-zone__input"
-                  type="file"
-                  onChange={handleFileChange}
-                />
+                <input className="drop-zone__input" type="file" accept="image/*" onChange={handleFileChange} />
               </div>
-              <button className="dashboard-btn" onClick={handleUploadClick} disabled={!selectedFile || isUploading}>
-                {isUploading ? 'Updating...' : 'Upload'}
+              <button
+                className="rpg-btn rpg-btn-primary"
+                onClick={handleUploadClick}
+                disabled={!selectedFile || isUploading}
+              >
+                {isUploading ? 'Uploading...' : 'Upload'}
               </button>
             </>
           )}
@@ -250,4 +160,3 @@ function Profile({ handleLogout }) {
 }
 
 export default Profile;
-

@@ -1,23 +1,23 @@
 import React from 'react';
-import creativity from '../../../img/Creativity.png';
+import { Link } from 'react-router-dom';
+import creativity from '../../../img/Creativity.webp';
 
 const CreativeRealm = () => {
   return (
     <section className="creative-realm">
       <div className="container">
         <div className="content">
-          <h2>Unleash Your Creativity</h2>
+          <h2>Build Momentum Every Day</h2>
           <p>
-            Explore a boundless realm where imagination takes flight. Unleash
-            your creativity and shape your own unique experiences within our
-            immersive virtual world.
+            Set your own daily active-minutes goal, watch your attributes grow on a balanced RPG
+            radar chart, and stay consistent without overwhelming complexity.
           </p>
-          <a href="/" className="btn">
-            Learn More
-          </a>
+          <Link to="/features" className="btn btn-secondary">
+            See All Features
+          </Link>
         </div>
         <div className="image">
-          <img src={creativity} alt="Creativity" />
+          <img src={creativity} alt="Fitness progression overview" width={500} height={500} loading="lazy" decoding="async" />
         </div>
       </div>
     </section>
@@ -25,4 +25,3 @@ const CreativeRealm = () => {
 };
 
 export default CreativeRealm;
-

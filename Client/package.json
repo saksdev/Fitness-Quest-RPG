@@ -4,18 +4,9 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
-    "@fortawesome/fontawesome-svg-core": "^6.5.2",
-    "@fortawesome/free-solid-svg-icons": "^6.5.2",
-    "@fortawesome/react-fontawesome": "^3.2.0",
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
     "axios": "^1.7.2",
     "chart.js": "^4.4.3",
     "cropperjs": "^1.6.2",
-    "cross-env": "^7.0.3",
-    "dotenv": "^16.4.5",
     "formik": "^2.4.6",
     "jwt-decode": "^4.0.0",
     "react": "^18.2.0",
@@ -25,7 +16,6 @@
     "react-icons": "^5.2.1",
     "react-router-dom": "^6.23.0",
     "react-spinners": "^0.13.8",
-    "smooth-scrollbar": "^8.8.4",
     "web-vitals": "^2.1.4",
     "yup": "^1.4.0"
   },
@@ -33,7 +23,8 @@
     "dev": "vite",
     "start": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "eslintConfig": {
     "extends": [
@@ -53,8 +44,13 @@
     ]
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
     "@vitejs/plugin-react": "^5.1.4",
+    "jsdom": "^31.0.1",
     "vite": "^7.3.1",
-    "vite-plugin-svgr": "^4.5.0"
+    "vite-plugin-svgr": "^4.5.0",
+    "vitest": "^5.1.2"
   }
 }

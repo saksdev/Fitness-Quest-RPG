@@ -7,7 +7,15 @@ class ErrorHandler extends Error {
 }
 
 const handleError = (err, res) => {
-    const { statusCode = 500, message } = err;
+    const statusCode = err && err.statusCode ? err.statusCode : 500;
+    const isUnexpectedServerError = statusCode >= 500 && !(err && err.statusCode);
+    if (isUnexpectedServerError) {
+        console.error('Unhandled server error:', err);
+    }
+    const message =
+        process.env.NODE_ENV === 'production' && isUnexpectedServerError
+            ? 'Internal server error'
+            : (err && err.message) || 'Internal server error';
     res.status(statusCode).json({
         success: false,
         statusCode,

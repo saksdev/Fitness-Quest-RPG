@@ -1,27 +1,27 @@
 import React from 'react';
-import { FaDiscord, FaRedditAlien, FaLinkedin } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
   return (
     <footer>
       <div className="footer-content">
-        <div className='footer-logo'>
-          {/* <a href=''><img src='' alt='Logo'></img></a> */}
+        <div className="footer-brand">
+          <strong>Fitness Quest RPG</strong>
+          <span>Turn real-world fitness into an adventure.</span>
         </div>
         <div className="footer-links">
-          <a href='/' target='blank'><FaDiscord /></a> <hr></hr>
-          <a href='/' target='blank'><FaXTwitter /></a> <hr></hr>
-          <a href='/' target='blank'><FaRedditAlien /></a> <hr></hr>
-          <a href='/' target='blank'><FaLinkedin /></a>
+          <Link to="/">Home</Link>
+          <Link to="/features">Features</Link>
+          <Link to="/about">About</Link>
+          <Link to="/dashboard/support">Support</Link>
+          <Link to="/signup">Sign Up</Link>
         </div>
       </div>
       <div className="footer-bottom">
         <p>&copy; {new Date().getFullYear()} Fitness Quest RPG. All rights reserved.</p>
       </div>
-    </footer >
+    </footer>
   );
 };
 
 export default Footer;
-

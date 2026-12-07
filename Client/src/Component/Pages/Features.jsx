@@ -1,54 +1,71 @@
-import React from 'react'
+import React from 'react';
+import { Link } from 'react-router-dom';
 import Navigation from '../MainNavbar';
-
 import '../Css/Pages.css';
 
-const FeaturesPage = () => {
+const FeaturesPage = ({ isAuthenticated = false }) => {
   const features = [
     {
-      title: 'Immersive Quests',
-      description: 'Embark on epic adventures and engage in thrilling quests that transport you to fantastical realms. Battle formidable foes, unravel mysteries, and forge your own destiny.',
+      title: 'Manual Activity Tracking',
+      description:
+        'Record Walking, Running, Cycling, Strength Training, Yoga, HIIT, or Other activities with tailored fields, an optional workout timer, filters, and full edit/delete consistency.',
     },
     {
-      title: 'Fitness Tracking',
-      description: 'Stay motivated and monitor your progress with our advanced fitness tracking system. Analyze your activity levels, set personalized goals, and unlock achievements as you level up.',
+      title: 'Server-Calculated XP, Coins & Levels',
+      description:
+        'Every logged workout calculates balanced XP, coins, and RPG attribute gains on the server so your hero level and rank title progress reliably.',
     },
     {
-      title: 'Customizable Avatar',
-      description: 'Express your unique style by creating your own personalized avatar. Choose from a vast array of options, from hairstyles to clothing, and craft an identity that truly represents you.',
+      title: 'Daily & Weekly Quests',
+      description:
+        'Stay motivated with daily and weekly quests such as 20-minute walks, daily goal completions, 10 km distance targets, and strength milestones.',
     },
     {
-      title: 'Social Interactions',
-      description: 'Connect with a vibrant community of players from around the world. Form alliances, participate in group quests, and forge lasting friendships within our immersive virtual realm.',
+      title: 'Weekly Boss Challenges',
+      description:
+        'Your eligible workouts deal XP damage directly to the current Weekly Boss. Defeat it before the week resets to claim bonus XP and coins.',
     },
     {
-      title: 'Augmented Reality',
-      description: 'Experience the game like never before with our cutting-edge augmented reality technology. Bring the fantasy world to life around you and interact with virtual objects in your real-world environment.',
+      title: 'Hero Attributes & Achievements',
+      description:
+        'Track Strength, Agility, Endurance, and Vitality on a live radar chart, unlock achievements, and share your public hero card.',
     },
     {
-      title: 'Competitive Leaderboards',
-      description: 'Challenge yourself and climb the ranks on our global leaderboards. Compete against players from around the world and showcase your skills in various game modes. Earn rewards and glory as you strive for the top spots.',
+      title: 'Grounded AI Companion',
+      description:
+        'Get clear weekly summaries, week-over-week comparisons, and gentle suggestions derived strictly from your recorded workout history.',
     },
     {
-      title: 'Unleash Your Creativity',
-      description: 'Explore a boundless realm where imagination takes flight. Unleash your creativity and shape your own unique experiences within our immersive virtual world.',
+      title: 'Visual Analytics & Support Chat',
+      description:
+        'Inspect weekly duration bar charts, activity distribution doughnuts, 84-day consistency heatmaps, optional Fitbit step sync, and direct Support Chat with the team.',
     },
   ];
 
   return (
     <>
-    <Navigation />
-      <div className="features-container">
-        {features.map((feature, index) => (
-          <div className="feature-card" key={index}>
-            <h2 className="feature-title">{feature.title}</h2>
-            <p className="feature-description">{feature.description}</p>
+      <Navigation isAuthenticated={isAuthenticated} />
+      <div className="pages-shell">
+        <div className="features-container">
+          <h1 className="pages-heading">Everything Built Into Fitness Quest RPG</h1>
+          <p className="pages-subheading">
+            Simple fitness tracking paired with meaningful RPG progression and grounded insights.
+          </p>
+          {features.map((feature, index) => (
+            <div className="feature-card" key={index}>
+              <h2 className="feature-title">{feature.title}</h2>
+              <p className="feature-description">{feature.description}</p>
+            </div>
+          ))}
+          <div className="about-cta">
+            <Link to={isAuthenticated ? '/dashboard' : '/signup'} className="btn btn-primary">
+              {isAuthenticated ? 'Open Dashboard' : 'Start Your Quest'}
+            </Link>
           </div>
-        ))}
+        </div>
       </div>
     </>
   );
 };
 
 export default FeaturesPage;
-

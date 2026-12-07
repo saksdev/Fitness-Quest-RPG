@@ -14,5 +14,11 @@ root.render(
   </React.StrictMode>
 );
 
-reportWebVitals();
+reportWebVitals(
+  import.meta.env.DEV
+    ? (metric) => {
+        console.debug('[WebVitals]', metric.name, Math.round(metric.value));
+      }
+    : undefined
+);
 

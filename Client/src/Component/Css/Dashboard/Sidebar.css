@@ -1,181 +1,245 @@
-/* Sidebar.css */
-@import url(https://fonts.googleapis.com/css?family=Inter:100,200,300,regular,500,600,700,800,900);
-
 .sidebar {
-  position: relative;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  background-color: #fff;
-  padding: 24px;
-  transition: all 0.3s;
+  gap: 1.1rem;
+  background: var(--bg-sidebar, #0b101d);
+  border-right: 1px solid var(--rpg-border);
+  padding: 1.25rem 0.9rem;
+  z-index: 100;
 }
 
-.head {
-  display: flex;
-  gap: 20px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #f6f6f6;
-  align-items: center;
-  justify-content: center;
+.sidebar .head {
+  padding: 0 0.4rem 1rem;
+  border-bottom: 1px solid var(--rpg-border);
 }
 
-.user-img {
-  height: 50px;
-  overflow: hidden;
-}
-
-.user-img img {
-  height: 100%;
-}
-
-.menu {
-  font-size: 10px;
-  font-weight: 500;
-  color: #757575;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-  width: 180px;
-  margin: 0 auto;
-}
-
-.nav {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.menu ul {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 20px;
-  padding-left: 0;
-}
-
-.menu ul li {
-  position: relative;
-  list-style: none;
-  margin-bottom: 5px;
-}
-
-.menu ul li a, .logout {
+.sidebar .user-img {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #757575;
+  gap: 0.7rem;
   text-decoration: none;
-  padding: 12px 8px;
-  border-radius: 8px;
-  transition: all 0.3s;
-  cursor: pointer;
 }
 
-.menu ul li a:hover, .logout:hover,
-.menu ul li.active > a {
-  color: #000;
-  background-color: #f6f6f6;
+.sidebar .user-img img {
+  height: 38px;
+  width: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
-nav.menu:not(:last-child) {
-  border-bottom: 2px solid #f6f6f6;
+.sidebar-brand-group {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
 }
 
-.menu ul li .text {
+.sidebar-brand-text {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+}
+
+.sidebar-brand-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rpg-primary-light);
+}
+
+.sidebar-section-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(148, 163, 184, 0.65);
+  padding: 0 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.sidebar .menu {
+  width: 100%;
+  margin: 0;
   flex: 1;
 }
 
-.logout-menu {
-  margin-top: auto;
+.sidebar-footer.menu {
+  flex: 0 0 auto;
 }
 
+.sidebar .menu ul,
+.sidebar .logout-menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sidebar .menu ul li a,
+.sidebar .logout-menu .logout {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--rpg-text-muted);
+  text-decoration: none;
+  text-align: left;
+  padding: 0.68rem 0.85rem;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.sidebar .menu ul li a:hover,
+.sidebar .logout-menu .logout:hover {
+  color: #f8fafc;
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.sidebar .logout-menu .logout:hover {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.sidebar .menu ul li.active > a {
+  color: #ffffff;
+  font-weight: 600;
+  background: rgba(124, 58, 237, 0.18);
+  border-color: rgba(168, 85, 247, 0.34);
+}
+
+.sidebar .menu ul li.active > a::before {
+  content: '';
+  position: absolute;
+  left: -0.9rem;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: var(--rpg-primary-light);
+}
+
+.sidebar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.08rem;
+  flex-shrink: 0;
+}
+
+.sidebar .menu ul li.active .sidebar-icon {
+  color: var(--rpg-primary-light);
+}
+
+.sidebar-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--rpg-gold);
+  color: #080c17;
+}
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rpg-border);
+}
 
 @media (max-width: 900px) {
   .sidebar {
     position: fixed;
+    top: auto;
     bottom: 0;
     left: 0;
     right: 0;
+    height: auto;
+    overflow: visible;
     flex-direction: row;
-    justify-content: space-between;
-    padding: 10px;
+    align-items: center;
+    padding: 0.4rem 0.45rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
+    border-right: none;
+    border-top: 1px solid var(--rpg-border);
+    background: rgba(11, 16, 29, 0.96);
+    backdrop-filter: blur(12px);
     z-index: 1000;
-    border: 1px solid black;
-    border-radius: 30px 30px 0px 0px;
-    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
-  }
-
-  .sidebar .head {
-    display: none;
-  }
-
-  .sidebar .nav,
-  .sidebar .logout-menu {
-    width: auto;
-    display: contents;
-  }
-
-  .sidebar .menu,
-  .sidebar .logout-menu {
-    width: 100%;
-    margin: 0px 20px;
-  }
-
-  .sidebar .menu ul,
-  .sidebar .logout-menu ul {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
     gap: 0;
-    padding: 0;
-    margin: 0;
-    width: 100%;
   }
 
-  .sidebar .menu ul li,
-  .sidebar .logout-menu ul li {
-    margin-bottom: 0;
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    max-width: 30px;
-  }
-
-  .sidebar .menu ul li a,
-  .sidebar .menu ul li .logout,
-  .sidebar .logout-menu ul li a,
-  .sidebar .logout-menu ul li .logout {
-    padding: 10px;
-    font-size: 24px;
-    justify-content: center;
-    width: 100%;
-  }
-
-  .sidebar .menu ul li.active > a,
-  .sidebar .menu ul li a:hover,
-  .sidebar .menu ul li .logout:hover,
-  .sidebar .logout-menu ul li.active > a,
-  .sidebar .logout-menu ul li a:hover,
-  .sidebar .logout-menu ul li .logout:hover {
-    background-color: #a8e626;
-    color: #000;
-    max-width: 30px;
-    border: 0.2px solid black;
-  }
-
-  .sidebar .menu ul li .text,
-  .sidebar .logout-menu ul li .text {
+  .sidebar .head,
+  .sidebar-footer,
+  .sidebar-section-label {
     display: none;
   }
 
-  .sidebar .menu ul li svg,
-  .sidebar .logout-menu ul li svg {
-    font-size: 24px;
+  .sidebar .menu {
+    width: 100%;
   }
 
-  .sidebar .logout-menu {
-    margin-top: 0;
+  .sidebar .menu ul {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 0.2rem;
   }
-} 
+
+  .sidebar .menu ul li {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sidebar .menu ul li a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.45rem 0.2rem;
+    font-size: 0.67rem;
+    text-align: center;
+    border-radius: 10px;
+  }
+
+  .sidebar .menu ul li.active > a::before {
+    left: 25%;
+    right: 25%;
+    top: -0.4rem;
+    bottom: auto;
+    width: auto;
+    height: 2.5px;
+    border-radius: 0 0 4px 4px;
+  }
+
+  .sidebar-icon {
+    font-size: 1.1rem;
+  }
+
+  .sidebar .menu ul li .text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .sidebar .menu ul li a {
+    font-size: 0.62rem;
+    padding: 0.42rem 0.1rem;
+  }
+}

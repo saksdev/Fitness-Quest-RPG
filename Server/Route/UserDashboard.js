@@ -1,13 +1,10 @@
-// api/UserDashboard.js
 const User = require('../models/User');
-const jwt = require('jsonwebtoken');
-
 const { isAuthenticated } = require('../middlewares/auth');
+const statsService = require('../services/statsService');
+const { calculateLevelProgress } = require('../services/progressionService');
 
-// Renaming for backward compatibility if needed, but better to just use isAuthenticated
 const authenticateToken = isAuthenticated;
 
-// API endpoint to fetch user data
 const getUserDashboardData = async (req, res) => {
   try {
     const user = await User.findById(req.user.userId);
@@ -16,11 +13,19 @@ const getUserDashboardData = async (req, res) => {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    // Return the user data
+    const progression = calculateLevelProgress(user.XP);
+
     const userData = {
       userId: user._id,
+      role: user.role || 'user',
       name: user.name,
-      // Add other fields as needed
+      username: user.username,
+      profilePicture: user.profilePicture,
+      level: progression.level,
+      XP: progression.totalXP,
+      coins: user.Points || 0,
+      Points: user.Points || 0,
+      title: progression.title,
     };
 
     res.json(userData);
@@ -30,4 +35,20 @@ const getUserDashboardData = async (req, res) => {
   }
 };
 
-module.exports = { authenticateToken, getUserDashboardData };
+const getDashboardSummaryHandler = async (req, res, next) => {
+  try {
+    const summary = await statsService.getDashboardSummary(req.userId);
+    res.status(200).json({
+      success: true,
+      ...summary,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = {
+  authenticateToken,
+  getUserDashboardData,
+  getDashboardSummaryHandler,
+};

@@ -1,13 +1,8 @@
-
-// Logout handler functionally used in index.js
+const { getAuthCookieOptions } = require('../utils/cookieOptions');
 
 const logoutHandler = (req, res) => {
   try {
-    res.clearCookie('token', {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict'
-    });
+    res.clearCookie('token', getAuthCookieOptions());
     res.status(200).json({ message: 'Logged out successfully' });
   } catch (error) {
     console.error('Logout error:', error);
